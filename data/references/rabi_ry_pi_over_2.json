@@ -1,0 +1,17 @@
+{
+  "experimentId": "rabi_ry",
+  "params": {
+    "theta": 1.5707963267948966
+  },
+  "shots": 1024,
+  "seed": 1234,
+  "counts": {
+    "0": 521,
+    "1": 503
+  },
+  "simulator": "AerSimulator",
+  "packageVersions": {
+    "qiskit": "2.6.3",
+    "qiskit-aer": "0.18.4"
+  }
+}

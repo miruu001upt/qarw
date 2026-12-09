@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Experiments as Tutorials</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <h1>Experiments as Tutorials</h1>
+      <p class="tagline">Learn quantum concepts through simulated experiments.</p>
+    </header>
+
+    <main id="app">
+      <!-- Catalog view -->
+      <section id="catalog-view" class="view">
+        <h2>Lesson catalog</h2>
+        <p class="muted">Pick a lesson to begin. One meaningful interaction at a time.</p>
+        <ul id="catalog-list" class="catalog-list"></ul>
+      </section>
+
+      <!-- Lesson view (rendered dynamically) -->
+      <section id="lesson-view" class="view hidden">
+        <button id="back-button" class="link-button">&larr; Back to catalog</button>
+        <div id="lesson-content"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="muted">
+        Local prototype. Simulations run on Qiskit Aer. Ry(&theta;) is an idealized
+        control pulse; this app does not model a physical device.
+      </p>
+    </footer>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

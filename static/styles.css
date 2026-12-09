@@ -1,0 +1,196 @@
+:root {
+  --bg: #0f1115;
+  --panel: #1a1e26;
+  --panel-2: #222835;
+  --text: #e8ecf3;
+  --muted: #9aa4b2;
+  --accent: #5b8def;
+  --accent-2: #38bdf8;
+  --good: #34d399;
+  --bad: #f87171;
+  --bar-ref: #64748b;
+  --bar-live: #5b8def;
+  --border: #2b3240;
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+}
+
+.site-header {
+  padding: 1.6rem 1.2rem 1rem;
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+}
+.site-header h1 { margin: 0 0 0.2rem; font-size: 1.5rem; }
+.tagline { margin: 0; color: var(--muted); }
+
+main {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 1.4rem 1.2rem 3rem;
+}
+
+.site-footer {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 0 1.2rem 2rem;
+}
+
+.muted { color: var(--muted); }
+.hidden { display: none !important; }
+
+h2 { font-size: 1.3rem; margin-top: 0; }
+h3 { font-size: 1.1rem; margin: 0 0 0.4rem; }
+
+/* Catalog */
+.catalog-list { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: 0.8rem; }
+.catalog-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+.catalog-card .title { font-weight: 600; }
+.catalog-card .summary { color: var(--muted); font-size: 0.92rem; margin-top: 0.15rem; }
+.catalog-card.available { cursor: pointer; transition: border-color 0.15s; }
+.catalog-card.available:hover { border-color: var(--accent); }
+.catalog-card.roadmap { opacity: 0.75; }
+
+.badge {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.25rem 0.5rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.badge.available { background: rgba(52, 211, 153, 0.15); color: var(--good); }
+.badge.roadmap { background: rgba(154, 164, 178, 0.15); color: var(--muted); }
+
+/* Lesson */
+.link-button {
+  background: none;
+  border: none;
+  color: var(--accent-2);
+  cursor: pointer;
+  padding: 0;
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+}
+.link-button:hover { text-decoration: underline; }
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.2rem;
+  margin: 1rem 0;
+}
+
+.objective { border-left: 3px solid var(--accent); }
+.disclaimer { border-left: 3px solid var(--accent-2); font-size: 0.92rem; }
+
+.circuit-diagram {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  background: var(--panel-2);
+  border-radius: 8px;
+  padding: 0.8rem 1rem;
+  overflow-x: auto;
+  white-space: pre;
+  font-size: 0.95rem;
+}
+
+.settings-grid { display: grid; grid-template-columns: auto 1fr; gap: 0.3rem 1rem; margin-top: 0.5rem; }
+.settings-grid dt { color: var(--muted); }
+.settings-grid dd { margin: 0; }
+
+/* Step */
+.step { margin: 1rem 0; }
+.step-title { color: var(--accent-2); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; }
+
+/* Choices (predict + quiz) */
+.choices { display: grid; gap: 0.5rem; margin: 0.6rem 0; }
+.choice {
+  text-align: left;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 0.7rem 0.9rem;
+  cursor: pointer;
+  font-size: 0.98rem;
+}
+.choice:hover:not(:disabled) { border-color: var(--accent); }
+.choice.selected { border-color: var(--accent); background: rgba(91, 141, 239, 0.12); }
+.choice.correct { border-color: var(--good); background: rgba(52, 211, 153, 0.12); }
+.choice.incorrect { border-color: var(--bad); background: rgba(248, 113, 113, 0.12); }
+.choice:disabled { cursor: default; }
+
+/* Buttons */
+button.primary {
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 0.65rem 1.1rem;
+  font-size: 0.98rem;
+  cursor: pointer;
+}
+button.primary:hover:not(:disabled) { background: #4a7de0; }
+button.primary:disabled { opacity: 0.55; cursor: default; }
+
+.link-skip { margin-left: 0.8rem; }
+
+/* Slider */
+.slider-row { display: flex; align-items: center; gap: 1rem; margin: 0.6rem 0; }
+.slider-row input[type="range"] { flex: 1; }
+.theta-readout {
+  font-family: ui-monospace, monospace;
+  min-width: 9ch;
+  text-align: right;
+  color: var(--accent-2);
+}
+
+/* Charts */
+.charts { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 0.8rem; }
+@media (max-width: 620px) { .charts { grid-template-columns: 1fr; } }
+.chart-card { background: var(--panel-2); border-radius: 8px; padding: 0.8rem; }
+.chart-card h4 { margin: 0 0 0.5rem; font-size: 0.92rem; }
+.chart-card .chart-sub { color: var(--muted); font-size: 0.8rem; margin: -0.3rem 0 0.5rem; }
+.bars { display: flex; align-items: flex-end; gap: 1.2rem; height: 160px; padding: 0 0.6rem; border-bottom: 1px solid var(--border); }
+.bar-group { display: flex; flex-direction: column; align-items: center; flex: 1; height: 100%; justify-content: flex-end; }
+.bar { width: 100%; max-width: 60px; border-radius: 6px 6px 0 0; transition: height 0.25s; }
+.bar.ref { background: var(--bar-ref); }
+.bar.live { background: var(--bar-live); }
+.bar-count { font-size: 0.8rem; margin-bottom: 0.2rem; color: var(--text); }
+.bar-label { margin-top: 0.4rem; font-family: ui-monospace, monospace; }
+
+.compare-table { width: 100%; border-collapse: collapse; margin-top: 0.6rem; }
+.compare-table th, .compare-table td { text-align: left; padding: 0.4rem 0.6rem; border-bottom: 1px solid var(--border); }
+.compare-table th { color: var(--muted); font-weight: 500; }
+
+/* States */
+.status-running { color: var(--accent-2); margin-left: 0.8rem; }
+.error-banner {
+  background: rgba(248, 113, 113, 0.12);
+  border: 1px solid var(--bad);
+  color: #fecaca;
+  border-radius: 8px;
+  padding: 0.7rem 0.9rem;
+  margin: 0.8rem 0;
+}
+.feedback { border-radius: 8px; padding: 0.8rem 0.9rem; margin-top: 0.6rem; }
+.feedback.correct { background: rgba(52, 211, 153, 0.12); border: 1px solid var(--good); }
+.feedback.incorrect { background: rgba(248, 113, 113, 0.12); border: 1px solid var(--bad); }

@@ -1,0 +1,72 @@
+{
+  "id": "rabi",
+  "title": "Rabi oscillations",
+  "status": "available",
+  "experimentId": "rabi_ry",
+  "objective": "See how the rotation angle \u03b8 of an idealized control pulse changes the probability of measuring 1.",
+  "disclaimer": "Ry(\u03b8) represents the idealized effect of a control pulse. This app does not simulate the physical spin-qubit device or its control electronics, and it does not estimate T\u2082 or hardware fidelity.",
+  "referenceId": "rabi_ry",
+  "settings": {
+    "shots": 1024,
+    "simulatorLabel": "Qiskit Aer (AerSimulator)",
+    "shotExplanation": "A shot is one execution and measurement of the circuit. With 1,024 shots we run the circuit 1,024 times and count how often we measure 0 and 1."
+  },
+  "circuit": {
+    "description": "Single qubit initialized in |0>, then Ry(\u03b8), then a measurement in the Z basis.",
+    "diagram": "q0: |0\u27e9 \u2500\u2500[ Ry(\u03b8) ]\u2500\u2500( measure Z )\u2500\u2500 c0"
+  },
+  "parameter": {
+    "name": "theta",
+    "label": "\u03b8 (rotation angle)",
+    "min": 0,
+    "max": 6.283185307179586,
+    "step": 0.039269908169872414,
+    "unit": "radians"
+  },
+  "steps": [
+    {
+      "type": "intro",
+      "title": "What you will do",
+      "body": "A single qubit starts in |0\u27e9. We apply Ry(\u03b8), an idealized control pulse that rotates the qubit, then measure it. The angle \u03b8 controls how likely we are to measure 1. The ideal theory says P(1) = sin\u00b2(\u03b8/2)."
+    },
+    {
+      "type": "predict",
+      "title": "Make a prediction",
+      "prompt": "Before running anything: at \u03b8 = \u03c0/2, how often do you expect to measure 1?",
+      "choices": [
+        "Almost never (about 0%)",
+        "About half the time (about 50%)",
+        "Almost always (about 100%)"
+      ]
+    },
+    {
+      "type": "reveal_reference",
+      "title": "Reference result (saved in advance)",
+      "body": "This reference was simulated in advance at \u03b8 = \u03c0/2 with 1,024 shots and saved locally. It is not recomputed when you open the lesson, and nothing you do here changes it."
+    },
+    {
+      "type": "run_live",
+      "title": "Run your own simulation",
+      "body": "Choose an angle \u03b8 with the slider, then click Run simulation. The slider only changes the chosen angle. The circuit runs on Qiskit Aer only when you click the button."
+    },
+    {
+      "type": "compare",
+      "title": "Compare theory and observation",
+      "body": "Theoretical P(1) = sin\u00b2(\u03b8/2) is the exact ideal probability. Observed frequency = counts['1'] / shots is what your run actually measured. Because each shot is random, the observed frequency varies between runs and will rarely match the theory exactly."
+    },
+    {
+      "type": "quiz",
+      "title": "Check your understanding",
+      "question": "What happens to the probability of measuring 1 when \u03b8 changes from \u03c0 to 2\u03c0?",
+      "choices": [
+        "It stays at 1",
+        "It goes from 1 to 0",
+        "It goes from 0 to 1",
+        "It oscillates many times"
+      ],
+      "answerIndex": 1,
+      "feedbackCorrect": "Correct. In the ideal model P(1) = sin\u00b2(\u03b8/2), so P(1) goes from 1 at \u03b8 = \u03c0 down to 0 at \u03b8 = 2\u03c0.",
+      "feedbackIncorrect": "Not quite. In the ideal model P(1) = sin\u00b2(\u03b8/2). At \u03b8 = \u03c0 that is 1, and at \u03b8 = 2\u03c0 that is 0, so P(1) goes from 1 to 0."
+    }
+  ]
+}

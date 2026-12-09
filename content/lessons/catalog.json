@@ -1,0 +1,22 @@
+{
+  "lessons": [
+    {
+      "id": "rabi",
+      "title": "Rabi oscillations",
+      "status": "available",
+      "summary": "Vary the rotation angle of an idealized control pulse and watch the probability of measuring 1 change."
+    },
+    {
+      "id": "ramsey",
+      "title": "Ramsey interferometry",
+      "status": "roadmap",
+      "summary": "Phase accumulation between two pulses. Coming soon."
+    },
+    {
+      "id": "hahn_echo",
+      "title": "Hahn echo",
+      "status": "roadmap",
+      "summary": "Refocusing a static detuning in a simplified model. Coming soon."
+    }
+  ]
+}
