@@ -45,9 +45,31 @@ and automatic lesson generation are deferred to a later phase.
 
 - Python 3.11+
 
-## Install dependencies
+## Run in the browser with GitHub Codespaces (no local install)
 
-Create a virtual environment and install the pinned dependencies:
+Easiest way to run and present the app without installing anything:
+
+1. On the GitHub repo page, click **Code → Codespaces → Create codespace on
+   main**. Wait for it to build (the devcontainer installs the dependencies
+   automatically).
+2. In the Codespace terminal, start the server:
+   ```bash
+   uvicorn app.main:app --host 0.0.0.0 --port 8000
+   ```
+   (Or run the preconfigured **"Start app"** task: **Terminal → Run Task → Start
+   app**.)
+3. A notification offers to open the forwarded port. Open it, or use the
+   **Ports** tab and click the globe icon for port **8000**.
+
+**Presenting from another PC:** forwarded ports are private by default. To open
+the link on a machine that is not signed in to your GitHub account, go to the
+**Ports** tab, right-click port 8000, and set **Port Visibility → Public**.
+Then share that `https://…-8000.app.github.dev` URL. (Set it back to private
+when you are done.)
+
+## Install dependencies (local)
+
+Create a virtual environment and install the dependencies:
 
 ```bash
 python3 -m venv .venv
